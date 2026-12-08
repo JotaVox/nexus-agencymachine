@@ -174,7 +174,7 @@
   .vsl .tag{font-weight:800;letter-spacing:.14em;font-size:.9rem;position:relative;color:var(--text-dark)}
   .vsl .note{color:var(--muted-dark);font-size:.9rem;position:relative}
   .sound-note{text-align:center;color:var(--muted-dark);font-size:.92rem;margin-top:12px}
-  .vsl-player{width:100%;max-width:640px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;margin:30px auto 10px;border:1px solid rgba(255,178,36,.25);background:#000}
+  .vsl-player{width:100%;max-width:420px;aspect-ratio:380/630;border-radius:18px;overflow:hidden;margin:30px auto 10px;border:1px solid rgba(255,178,36,.25);background:#000}
   .vsl-player[hidden]{display:none}
   .vsl-player video{width:100%;height:100%;display:block}
 
@@ -672,26 +672,21 @@
     <div class="sound-tag"><span class="dot"></span> ATIVE O SOM</div>
 
     <!--
-      PENDENTE — VÍDEO DA VSL:
-      A página do produtor hoje não exibe vídeo embutido (o campo
-      VSL_EMBED_URL está vazio no código dela; no lugar há um
-      placeholder vertical 9:16). Este espaço será preenchido com a
-      VSL refeita no NotebookLM quando estiver pronta. NÃO embutir
-      o player do produtor e NÃO fazer hotlink para o vídeo dele.
+      VSL (08/12): vídeo original do produtor, com áudio, cortado só
+      para o player. NÃO é o player do produtor nem hotlink do vídeo dele.
     -->
-    <div class="vsl">
+    <div class="vsl" style="display:none">
       <div class="play"><svg><use href="#i-play"/></svg></div>
       <div class="tag">VSL EM PRODUÇÃO</div>
       <div class="note">O vídeo desta página está sendo refeito e entra aqui em breve.</div>
     </div>
     <!--
-      VSL — PLAYER PREPARADO (oculto até o vídeo correto estar disponível):
-      1) salvar o arquivo da VSL em assets/vsl/vsl-agency-machine.mp4
-      2) remover o atributo hidden do <div id="vsl-player"> abaixo
-      3) esconder ou remover o placeholder "VSL EM PRODUÇÃO" acima
+      VSL — PLAYER ATIVO (08/12): vídeo original do produtor, gravado
+      com áudio, cortado só para o player (380x630) e sem o silêncio
+      das pontas. Arquivo: assets/vsl/vsl-agency-machine.mp4
     -->
-    <div class="vsl-player" id="vsl-player" hidden>
-      <video controls preload="none" poster="assets/anfitrioes/uniforme-preto.webp">
+    <div class="vsl-player" id="vsl-player">
+      <video controls playsinline preload="none" poster="assets/anfitrioes/uniforme-preto.webp">
         <source src="assets/vsl/vsl-agency-machine.mp4" type="video/mp4">
         Seu navegador não suporta a reprodução de vídeo.
       </video>
